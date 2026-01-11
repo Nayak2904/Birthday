@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 21st Birthday, Ananya!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .handwritten {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .gradient-bg {
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .gift-box {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.05);
+    }
+
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* Kiss Animation Styles */
+    @keyframes kiss-float {
+      0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-250px) translateX(var(--random-x)) scale(1.5) rotate(var(--random-rotate));
+        opacity: 0;
+      }
+    }
+
+    .kiss-emoji {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: kiss-float 2s ease-out forwards;
+      font-size: 2.5rem;
+      will-change: transform, opacity;
+    }
+
+    /* Game Styles */
+    #game-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+    }
+  </style>
+</head>
+
+<body class="bg-pink-50 text-gray-800 overflow-x-hidden">
+
+  <!-- Hero Section -->
+  <section class="min-h-screen gradient-bg flex flex-col items-center justify-center relative px-4">
+    <div class="absolute inset-0 bg-black opacity-10"></div>
+    <div class="z-10 text-center animate__animated animate__zoomIn">
+      <h1 class="text-6xl md:text-8xl text-white handwritten mb-4 drop-shadow-lg">Happy 21st Birthday, Ananya!</h1>
+      <p class="text-xl md:text-2xl text-white font-light mb-8">To the most incredible woman in the world ✨</p>
+      <div class="flex space-x-4 justify-center">
+        <button onclick="triggerConfetti()"
+          class="bg-white text-pink-600 px-8 py-3 rounded-full font-bold shadow-xl hover:bg-pink-100 transition transform hover:-translate-y-1">Celebrate
+          Ananya! 🎉</button>
+      </div>
+    </div>
+    <div class="absolute top-10 left-10 text-4xl floating" style="animation-delay: 0s;">🎈</div>
+    <div class="absolute top-20 right-20 text-4xl floating" style="animation-delay: 1s;">🎂</div>
+    <div class="absolute bottom-20 left-1/4 text-4xl floating" style="animation-delay: 0.5s;">💖</div>
+    <div class="absolute bottom-10 right-10 text-4xl floating" style="animation-delay: 1.5s;">🥂</div>
+  </section>
+
+  <!-- The Big 21 Section -->
+  <section class="py-20 px-6 max-w-5xl mx-auto text-center">
+    <h2 class="text-4xl font-bold mb-12 text-pink-600">Level 21 Unlocked for Ananya 🔓</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="glass p-8 rounded-3xl shadow-lg animate__animated animate__fadeInUp">
+        <div class="text-5xl mb-4">👑</div>
+        <h3 class="text-xl font-semibold mb-2">Our Birthday Queen</h3>
+        <p class="text-gray-600">Today, the world revolves around you, Ananya. You deserve all the pampering and love!
+        </p>
+      </div>
+      <div class="glass p-8 rounded-3xl shadow-lg animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+        <div class="text-5xl mb-4">🥂</div>
+        <h3 class="text-xl font-semibold mb-2">Cheers to 21</h3>
+        <p class="text-gray-600">Finally legal! May your 21st year be filled with unforgettable fun and joy.</p>
+      </div>
+      <div class="glass p-8 rounded-3xl shadow-lg animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+        <div class="text-5xl mb-4">✨</div>
+        <h3 class="text-xl font-semibold mb-2">The Best is Yet to Come</h3>
+        <p class="text-gray-600">Ananya, this is just the start of your most exciting chapter. I'm so lucky to be by
+          your side.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Gift Section -->
+  <section class="py-20 bg-pink-100 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-8 text-pink-600">A Surprise for Annu...</h2>
+      <div id="gift-container" class="gift-box inline-block mb-8" onclick="openGift()">
+        <div id="gift-closed" class="text-9xl animate__animated animate__pulse animate__infinite">🎁</div>
+        <div id="gift-open" class="hidden text-9xl animate__animated animate__backInDown">💝</div>
+      </div>
+      <div id="gift-message" class="hidden glass p-8 rounded-3xl shadow-2xl animate__animated animate__fadeIn">
+        <h3 class="text-2xl font-bold text-pink-700 mb-4 handwritten">My Message to You</h3>
+        <p class="text-lg text-gray-700 italic leading-relaxed">
+          "Happy 21st Birthday, Ananya! Words can't describe how much you mean to me. Watching you grow into the
+          incredible, confident woman you are today has been the highlight of my life. You make every day feel like a
+          celebration just by being in it. Here's to us and many more birthdays together!"
+        </p>
+        <div class="mt-6 font-bold text-pink-600">— Your Biggest Fan ❤️</div>
+      </div>
+      <p id="click-hint" class="text-gray-500 mt-4 italic">Dhana, click the gift to open it!</p>
+    </div>
+  </section>
+
+  <!-- Game Section -->
+  <section class="py-20 px-6 bg-pink-600 text-white overflow-hidden relative">
+    <div class="max-w-4xl mx-auto text-center z-10 relative">
+      <h2 class="text-4xl font-bold mb-4">Ananya's Heart Catcher! ❤️</h2>
+      <p class="mb-8 opacity-90">Catch 15 hearts to unlock a special birthday surprise.</p>
+
+      <div id="game-container"
+        class="relative mx-auto bg-white/10 rounded-3xl p-4 shadow-2xl border border-white/20 overflow-hidden"
+        style="max-width: 500px; height: 400px;">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Game Over/Message Reveal -->
+        <div id="game-overlay"
+          class="absolute inset-0 flex flex-col items-center justify-center bg-pink-900/90 hidden animate__animated animate__fadeIn p-6">
+          <h3 class="text-3xl font-bold mb-4 handwritten">You caught my heart, Ananya!</h3>
+          <div class="bg-white text-gray-800 p-6 rounded-2xl shadow-xl">
+            <p class="italic text-lg mb-4">"Every heart you caught represents a moment I've fallen for you. You are my
+              greatest adventure, my best friend, and the person I want to celebrate every single milestone with. May
+              your 21st year be as radiant and lovely as your soul."</p>
+            <p class="font-bold text-pink-600">— Forever Yours ❤️</p>
+          </div>
+          <button onclick="resetGame()" class="mt-6 text-sm underline opacity-70">Play Again</button>
+        </div>
+
+        <!-- Start Button -->
+        <div id="game-start" class="absolute inset-0 flex flex-col items-center justify-center bg-black/40">
+          <button onclick="startGame()"
+            class="bg-white text-pink-600 px-10 py-4 rounded-full font-bold text-xl shadow-2xl hover:bg-pink-50 transition transform hover:scale-110">Play
+            for Me, Dhana! 🎮</button>
+        </div>
+
+        <!-- Score Display -->
+        <div class="absolute top-4 right-6 text-2xl font-bold pointer-events-none">
+          Score: <span id="game-score">0</span>/15
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memory Lane / Reasons -->
+  <section class="py-20 px-6 max-w-4xl mx-auto">
+    <h2 class="text-4xl font-bold mb-12 text-center text-pink-600">Why Ananya is the Best</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="reasons-grid">
+      <!-- Dynamically populated -->
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-20 text-center bg-gray-900 text-white">
+    <h2 class="text-4xl font-bold mb-4 handwritten">Ready to celebrate, Ananya?</h2>
+    <p class="mb-8 text-gray-400">Your 21st birthday dinner awaits!</p>
+    <!-- Changed sendKiss(event) to sendKiss(this) to fix getBoundingClientRect error -->
+    <button onclick="sendKiss(this)"
+      class="bg-pink-600 hover:bg-pink-700 text-white px-10 py-4 rounded-full font-bold text-xl transition transform hover:scale-110 shadow-lg relative overflow-visible">
+      Send Me a Kiss! 💋
+    </button>
+  </section>
+
+  <footer class="py-6 text-center text-gray-500 text-sm">
+    Made with ❤️ for Ananya | 2024
+  </footer>
+
+  <script>
+    // Confetti Function
+    function triggerConfetti() {
+      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ff69b4', '#ff1493', '#ffffff'] });
+    }
+
+    // Revised Kiss Effect Function using element instead of event
+    function sendKiss(btn) {
+      if (!btn || typeof btn.getBoundingClientRect !== 'function') return;
+
+      const emojis = ['💋', '😘', '😚', '💖', '🥰'];
+      const kissCount = 12;
+      const rect = btn.getBoundingClientRect();
+
+      for (let i = 0; i < kissCount; i++) {
+        const kiss = document.createElement('div');
+        kiss.className = 'kiss-emoji';
+        kiss.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+        kiss.style.left = (rect.left + rect.width / 2) + 'px';
+        kiss.style.top = rect.top + 'px';
+        kiss.style.setProperty('--random-x', `${(Math.random() - 0.5) * 400}px`);
+        kiss.style.setProperty('--random-rotate', `${(Math.random() - 0.5) * 60}deg`);
+        kiss.style.animationDelay = (Math.random() * 0.3) + 's';
+
+        document.body.appendChild(kiss);
+        setTimeout(() => kiss.remove(), 2000);
+      }
+    }
+
+    // --- Game Logic ---
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('game-score');
+    const overlay = document.getElementById('game-overlay');
+    const startScreen = document.getElementById('game-start');
+
+    let score = 0;
+    let gameActive = false;
+    let hearts = [];
+    const targetScore = 15;
+
+    function resizeCanvas() {
+      const container = document.getElementById('game-container');
+      if (container && canvas) {
+        canvas.width = container.clientWidth - 32;
+        canvas.height = 400 - 32;
+      }
+    }
+
+    class Heart {
+      constructor() {
+        this.x = Math.random() * (canvas.width - 40) + 20;
+        this.y = -50;
+        this.speed = Math.random() * 2 + 2;
+        this.size = Math.random() * 20 + 20;
+        this.emoji = ['❤️', '💖', '💝', '💕'][Math.floor(Math.random() * 4)];
+      }
+      update() {
+        this.y += this.speed;
+      }
+      draw() {
+        ctx.font = `${this.size}px serif`;
+        ctx.fillText(this.emoji, this.x, this.y);
+      }
+    }
+
+    function startGame() {
+      resizeCanvas();
+      score = 0;
+      scoreEl.innerText = score;
+      hearts = [];
+      gameActive = true;
+      startScreen.classList.add('hidden');
+      overlay.classList.add('hidden');
+      gameLoop();
+    }
+
+    function resetGame() {
+      overlay.classList.add('hidden');
+      startGame();
+    }
+
+    function gameLoop() {
+      if (!gameActive) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (Math.random() < 0.03) hearts.push(new Heart());
+
+      hearts.forEach((heart, index) => {
+        heart.update();
+        heart.draw();
+        if (heart.y > canvas.height + 50) hearts.splice(index, 1);
+      });
+
+      if (score >= targetScore) {
+        gameActive = false;
+        overlay.classList.remove('hidden');
+        triggerConfetti();
+        return;
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    function handleInput(e) {
+      if (!gameActive) return;
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      hearts.forEach((heart, index) => {
+        const dist = Math.hypot(heart.x + heart.size / 2 - x, heart.y - heart.size / 2 - y);
+        if (dist < heart.size * 1.5) {
+          hearts.splice(index, 1);
+          score++;
+          scoreEl.innerText = score;
+        }
+      });
+    }
+
+    canvas.addEventListener('mousedown', handleInput);
+    canvas.addEventListener('touchstart', (e) => {
+      // Only prevent default if the game is active to allow scrolling elsewhere
+      if (gameActive) e.preventDefault();
+      handleInput(e);
+    }, { passive: false });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // --- Other Logic ---
+    function openGift() {
+      document.getElementById('gift-closed').classList.add('hidden');
+      document.getElementById('gift-open').classList.remove('hidden');
+      document.getElementById('gift-message').classList.remove('hidden');
+      document.getElementById('click-hint').classList.add('hidden');
+      triggerConfetti();
+    }
+
+    const reasons = [
+      "Your beautiful smile",
+      "How you handle everything with grace",
+      "The way you look when you're laughing",
+      "Your kind heart",
+      "How smart you are",
+      "The way you support my dreams",
+      "Our inside jokes",
+      "How you make me a better person",
+      "Your infectious energy",
+      "The way you hold my hand",
+      "Your determination",
+      "Your sense of adventure",
+      "How beautiful you are inside and out",
+      "Your patience with me",
+      "How much you care for others",
+      "Simply because you are YOU."
+    ];
+
+    const grid = document.getElementById('reasons-grid');
+    reasons.forEach((reason, index) => {
+      const div = document.createElement('div');
+      div.className = "bg-white p-4 rounded-xl shadow-sm border-l-4 border-pink-400 flex items-center space-x-3 transition hover:shadow-md";
+      div.innerHTML = `<span class="text-pink-300 font-bold">${index + 1}.</span><span class="text-gray-700">${reason}</span>`;
+      grid.appendChild(div);
+    });
+
+    window.onload = () => {
+      resizeCanvas();
+      setTimeout(triggerConfetti, 1000);
+    };
+  </script>
+</body>
+
+</html>
